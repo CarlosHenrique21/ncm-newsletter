@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.bussolafiscal.ncm-newsletter</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/carloshenrique/Documents/WorkingProjects/BussolaFiscal/ncm-newsletter/scripts/run_daily.sh</string>
+    </array>
+
+    <!-- Roda todo dia às 07:00 (horário local). Ajuste Hour/Minute como quiser. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Se o Mac estava desligado/dormindo no horário, roda assim que ligar. -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/carloshenrique/Documents/WorkingProjects/BussolaFiscal/ncm-newsletter/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/carloshenrique/Documents/WorkingProjects/BussolaFiscal/ncm-newsletter/logs/launchd.err.log</string>
+</dict>
+</plist>
