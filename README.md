@@ -52,7 +52,7 @@ researcher  →  writer  →  validator
               │                      │                         │
               ▼                      ▼                         ▼
      ┌─────────────────┐   ┌──────────────────┐    ┌───────────────────────┐
-     │ Serper / Google │   │  OpenAI (gpt-4o) │    │  output/newsletters/  │
+     │      Serpe      │   │  OpenAI (gpt-4o) │    │  output/newsletters/  │
      │  (busca real)   │   │  via LiteLLM/ADK │    │  newsletter-<data>.   │
      │  Web (matérias) │   │  redige/valida   │    │  json + .md  → site   │
      └─────────────────┘   └──────────────────┘    └───────────────────────┘
@@ -108,10 +108,8 @@ uv sync                     # cria a .venv e instala tudo
 
 No `.env`:
 - `OPENAI_API_KEY` — modelo dos agentes (`LLM_MODEL=openai/gpt-4o`).
-- `SEARCH_PROVIDER` — **`serper`** (padrão) ou `google`.
-  - **serper** (recomendado, sem Google Cloud): `SERPER_API_KEY` — chave em https://serper.dev
-  - **google** (Custom Search): `GOOGLE_API_KEY` + `GOOGLE_CSE_ID`. Exige a
-    *Custom Search API* habilitada e billing ativo no projeto do Google Cloud.
+- `SEARCH_PROVIDER` — **`serper`** (padrão).
+  - **serper** (recomendado): `SERPER_API_KEY` — chave em https://serper.dev
 - `SEARCH_DATE_RESTRICT` — janela de recência (`d7` = 7 dias).
 
 ## Uso
@@ -203,7 +201,7 @@ ncm-newsletter/
 │   ├── writer/agent.py
 │   └── validator/agent.py
 ├── tools/
-│   ├── search_tools.py      # busca (Serper/Google) + filtro/ranking de fontes
+│   ├── search_tools.py      # busca (Serper) + filtro/ranking de fontes
 │   ├── fetch_tools.py       # baixa e extrai o texto das matérias
 │   ├── writer_tools.py      # list_findings + write_newsletter_item
 │   └── validator_tools.py   # verdict (+ corrige impacto) + salva newsletter
